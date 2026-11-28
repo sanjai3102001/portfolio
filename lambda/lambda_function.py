@@ -95,13 +95,17 @@ def lambda_handler(event, context):
         )
 
     try:
-        genai.configure(api_key=api_key)
-        model_name = os.environ.get("GEMINI_MODEL", "gemini-3.8-flash")
+        genai.configure(api_key=api_key, transport="rest")
+        model_name = os.environ.get("GEMINI_MODEL", "gemini-3.1-flash-lite")
         model = genai.GenerativeModel(
             model_name=model_name,
             system_instruction=RESUME_CONTEXT,
+            generation_config={"max_output_tokens": 300},
         )
-        result = model.generate_content(user_message)
+        result = model.generate_content(
+            user_message,
+            request_options={"timeout": 28},
+        )
         reply_text = (result.text or "").strip() or "I couldn't generate a response right now."
         return _response(200, {"reply": reply_text})
     except Exception as exc:
