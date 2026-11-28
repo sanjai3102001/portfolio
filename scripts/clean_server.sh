@@ -1,6 +1,12 @@
 #!/bin/bash
-# Clean up the web root by removing its contents, but not the directory itself.
-# This is safer than `rm -rf /var/www/html`.
-if [ -d "/var/www/html" ]; then
-  rm -rf /var/www/html/*
+set -e
+
+# Stop the existing Node.js app if running
+if systemctl is-active --quiet portfolio; then
+  systemctl stop portfolio
+fi
+
+# Clean the deployment directory
+if [ -d "/home/ec2-user/portfolio" ]; then
+  rm -rf /home/ec2-user/portfolio/*
 fi
