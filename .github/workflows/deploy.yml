@@ -32,6 +32,8 @@ jobs:
             --exclude "node_modules/*" \
             --exclude ".git/*" \
             --exclude ".github/*" \
+            --exclude "temp/*" \
+            --exclude "lambda/*" \
             --delete
 
       - name: Deploy via SSM

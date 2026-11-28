@@ -3,421 +3,947 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Sanjai K | Cloud & DevOps Engineer</title>
-    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='20' fill='%232563eb'/%3E%3Ctext x='50%25' y='50%25' dy='.35em' fill='white' font-family='sans-serif' font-weight='bold' font-size='50' text-anchor='middle'%3ESK%3C/text%3E%3C/svg%3E">
+    <title>SANJAI K — The Series | Cloud &amp; DevOps Engineer</title>
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='20' fill='%23141414'/%3E%3Ctext x='50%25' y='52%25' dy='.35em' fill='%23E50914' font-family='sans-serif' font-weight='900' font-size='56' text-anchor='middle'%3ES%3C/text%3E%3C/svg%3E">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;800&family=Playfair+Display:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
     <link rel="stylesheet" href="style.css">
-    <style>
-        /* Added styles for new features */
-        /* Fix to make cursor visible with default icon */
-        html, body {
-            cursor: auto !important;
-            scroll-behavior: smooth; /* Keep for smooth scrolling to anchors */
-            scroll-snap-type: y mandatory; /* Enable vertical scroll snapping */
-        }
-
-        #hero {
-            position: relative;
-            overflow: hidden;
-            min-height: 100vh;
-            display: flex;
-            align-items: flex-end;
-            justify-content: space-between;
-            padding: 4rem 5%;
-            box-sizing: border-box;
-        }
-        .video-background {
-            position: absolute;
-            top: 50%;
-            left: 50%;
-            width: 100%;
-            height: 100%;
-            object-fit: cover;
-            transform: translate(-50%, -50%);
-            z-index: -1;
-        }
-        .hero-content {
-            position: relative;
-            z-index: 2;
-            color: white;
-            text-align: left;
-            background: none;
-            padding: 0;
-            border-radius: 0;
-        }
-        .play-reel-container {
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-            gap: 0.5rem;
-            z-index: 2;
-            align-self: center;
-        }
-        #play-reel-btn {
-            width: 70px;
-            height: 70px;
-            border-radius: 50%;
-            border: 1px solid rgba(255, 255, 255, 0.5);
-            background: rgba(0, 0, 0, 0.3);
-            backdrop-filter: blur(8px);
-            color: white;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            font-size: 1.5rem;
-            cursor: pointer;
-            transition: all 0.3s ease;
-        }
-        #play-reel-btn:hover {
-            transform: scale(1.1);
-            background-color: var(--accent-color);
-        }
-        .play-reel-container span {
-            font-size: 0.75rem;
-            text-transform: uppercase;
-            letter-spacing: 1px;
-            font-weight: 600;
-            color: white;
-            text-shadow: 0 1px 3px rgba(0,0,0,0.5);
-        }
-        .about-image {
-            display: flex;
-            align-items: center;
-            justify-content: center;
-        }
-        .about-image img {
-            max-width: 100%;
-            border-radius: 10px;
-            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
-        }
-
-        /* Cinematic Scroll Effects */
-        section {
-            transition: opacity 0.6s ease-in-out, transform 0.6s ease-in-out;
-            position: relative; /* Needed for transform */
-            z-index: 1;
-        }
-
-
-        .section-hidden {
-            opacity: 0;
-            transform: translateY(50px); /* Start slightly below */
-        }
-
-        .section-visible {
-            opacity: 1;
-            transform: translateY(0);
-        }
-        section {
-            scroll-snap-align: start; /* Snap each section to the start of the viewport */
-            min-height: 100vh; /* Ensure sections take full viewport height for snapping */
-        }
-    </style>
 </head>
 <body>
-    <!-- Chat Widget -->
+
+    <!-- ==========================================
+         1. OPENING SPLASH SCREEN
+         ========================================== -->
+    <div id="intro-splash" class="intro-splash">
+        <div class="splash-glow"></div>
+        <div class="splash-content">
+            <h1 class="splash-title">SANJAI K</h1>
+            <p class="splash-subtitle">THE SERIES</p>
+            <div class="splash-portrait-wrap">
+                <img src="Hero Image.png" alt="Sanjai K" class="splash-portrait">
+            </div>
+        </div>
+        <button id="skip-intro-btn" class="skip-intro-btn">Skip Intro <i class="fas fa-forward"></i></button>
+    </div>
+
+    <!-- ==========================================
+         2. WHO'S WATCHING PROFILE GATE
+         ========================================== -->
+    <div id="profile-gate" class="profile-gate hidden">
+        <div class="profile-gate-inner">
+            <h2>Who's watching?</h2>
+            <div class="profiles-grid">
+                <button class="profile-card" data-profile="main" data-label="Main" data-note="Now watching as Sanjai — the full series, in order">
+                    <div class="profile-avatar avatar-img">
+                        <span class="main-badge">MAIN</span>
+                        <img src="Hero Image.png" alt="Sanjai">
+                    </div>
+                    <span class="profile-name">Sanjai</span>
+                    <span class="profile-desc">The full series, in order</span>
+                </button>
+                <button class="profile-card" data-profile="recruiter" data-label="Recruiter" data-note="Now watching as Recruiter — resume, achievements &amp; skills first">
+                    <div class="profile-avatar avatar-recruiter">
+                        <span>R</span>
+                    </div>
+                    <span class="profile-name">Recruiter</span>
+                    <span class="profile-desc">Resume, achievements &amp; skills first</span>
+                </button>
+                <button class="profile-card" data-profile="developer" data-label="Developer" data-note="Now watching as Developer — projects, stack &amp; GitHub first">
+                    <div class="profile-avatar avatar-developer">
+                        <span>&lt;/&gt;</span>
+                    </div>
+                    <span class="profile-name">Developer</span>
+                    <span class="profile-desc">Projects, stack &amp; GitHub first</span>
+                </button>
+                <button class="profile-card" data-profile="creative" data-label="Creative" data-note="Now watching as Creative — the story arc &amp; highlights first">
+                    <div class="profile-avatar avatar-creative">
+                        <span><i class="fas fa-sparkles"></i>&#10022;</span>
+                    </div>
+                    <span class="profile-name">Creative</span>
+                    <span class="profile-desc">The story arc &amp; highlights first</span>
+                </button>
+            </div>
+            <p class="profile-footnote">Every profile watches the same true story of Sanjai K — it only changes what plays first.</p>
+        </div>
+    </div>
+
+    <!-- ==========================================
+         3. MAIN APPLICATION
+         ========================================== -->
+    <div id="main-app" class="main-app hidden">
+
+        <!-- Navbar -->
+        <header id="navbar" class="navbar">
+            <div class="nav-left">
+                <a href="#home" class="brand-logo">
+                    <span class="brand-n">S</span><span class="brand-series">SERIES</span>
+                </a>
+                <nav id="nav-menu" class="nav-links">
+                    <a href="#home" class="active">Home</a>
+                    <a href="#journey">Journey</a>
+                    <a href="#originals">Originals</a>
+                    <a href="#moments">Moments</a>
+                    <a href="#skills">Skills</a>
+                    <a href="#screenplay">Resume</a>
+                </nav>
+            </div>
+            <div class="nav-right">
+                <a href="#contact" class="nav-cta">LET'S BUILD</a>
+                <button id="switch-profile-btn" class="active-profile-pill" title="Switch Profile">
+                    <span id="active-profile-badge" class="pill-dot">S</span>
+                </button>
+                <button id="hamburger" class="hamburger" aria-label="Menu">
+                    <i class="fas fa-bars"></i>
+                </button>
+            </div>
+        </header>
+
+        <!-- Hero Banner -->
+        <section id="home" class="hero-banner">
+            <div class="hero-backdrop">
+                <img src="Hero Image.png" alt="Sanjai K" class="hero-portrait-bg">
+                <div class="hero-gradient-left"></div>
+                <div class="hero-gradient-bottom"></div>
+            </div>
+
+            <div class="hero-content">
+                <div class="hero-series-tag">
+                    <span class="n-mark">S</span> ORIGINAL SERIES &bull; SEASON 5 NOW STREAMING
+                </div>
+                <h1 class="hero-title">SANJAI K</h1>
+                <div class="hero-meta">
+                    <span class="match-score">99% Match</span>
+                    <span>2021–2026</span>
+                    <span class="hd-badge">AWS CERTIFIED</span>
+                    <span>4+ Years @ Tata Elxsi</span>
+                </div>
+                <p class="hero-synopsis">
+                    Senior Cloud &amp; DevOps Engineer architecting high-traffic microservices in Golang, Python &amp; AWS.
+                    Scaling platforms to 1M+ daily users, automating CI/CD pipelines by 30%, and hardening cloud security.
+                </p>
+                <div class="hero-actions">
+                    <button id="play-reel-btn" class="btn-play">
+                        <i class="fas fa-play"></i> Play Intro
+                    </button>
+                    <a href="SANJAI K Resume.pdf" target="_blank" class="btn-secondary">
+                        <i class="fas fa-file-alt"></i> View Resume
+                    </a>
+                    <a href="#screenplay" class="btn-icon-round" title="Full Story &amp; Resume">
+                        <i class="fas fa-info"></i>
+                    </a>
+                </div>
+            </div>
+
+            <div id="watching-toast" class="watching-toast">
+                Now watching as <strong id="toast-profile-name">Sanjai</strong> — <span id="toast-profile-desc">the full series, in order</span>
+            </div>
+        </section>
+
+        <!-- Continue Exploring Row -->
+        <section class="continue-row-section">
+            <div class="section-top-bar">
+                <h2 class="row-heading">Continue Exploring</h2>
+                <span class="row-hint">Progress shows what you've watched so far</span>
+            </div>
+            <div class="episodes-row" id="continue-row">
+                <a href="#screenplay" class="ep-card ep-purple" data-section="screenplay">
+                    <div class="ep-watermark">CV</div>
+                    <span class="ep-play-circle"><i class="fas fa-play"></i></span>
+                    <div class="ep-info">
+                        <span class="ep-num">EPISODE 01</span>
+                        <h3>THE FULL STORY</h3>
+                        <span class="ep-sub">Resume &bull; 4+ Years Experience</span>
+                    </div>
+                    <div class="ep-progress"><span style="width: 85%"></span></div>
+                </a>
+                <a href="#moments" class="ep-card ep-crimson" data-section="moments">
+                    <div class="ep-watermark"><i class="fas fa-star"></i></div>
+                    <span class="ep-play-circle"><i class="fas fa-play"></i></span>
+                    <div class="ep-info">
+                        <span class="ep-num">EPISODE 02</span>
+                        <h3>MY ACHIEVEMENTS</h3>
+                        <span class="ep-sub">4 Milestones &bull; 2 AWS Certifications</span>
+                    </div>
+                    <div class="ep-progress"><span style="width: 65%"></span></div>
+                </a>
+                <a href="#skills" class="ep-card ep-teal" data-section="skills">
+                    <div class="ep-watermark">{ }</div>
+                    <span class="ep-play-circle"><i class="fas fa-play"></i></span>
+                    <div class="ep-info">
+                        <span class="ep-num">EPISODE 03</span>
+                        <h3>MY SKILLS</h3>
+                        <span class="ep-sub">20+ Technologies &bull; Cloud &amp; DevOps</span>
+                    </div>
+                    <div class="ep-progress"><span style="width: 45%"></span></div>
+                </a>
+                <a href="#originals" class="ep-card ep-red" data-section="originals">
+                    <div class="ep-watermark">04</div>
+                    <span class="ep-play-circle"><i class="fas fa-play"></i></span>
+                    <div class="ep-info">
+                        <span class="ep-num">EPISODE 04</span>
+                        <h3>MY PROJECTS</h3>
+                        <span class="ep-sub">4 Originals &bull; Production Scale</span>
+                    </div>
+                    <div class="ep-progress"><span style="width: 30%"></span></div>
+                </a>
+                <a href="#journey" class="ep-card ep-amber" data-section="journey">
+                    <div class="ep-watermark">S5</div>
+                    <span class="ep-play-circle"><i class="fas fa-play"></i></span>
+                    <div class="ep-info">
+                        <span class="ep-num">EPISODE 05</span>
+                        <h3>MY JOURNEY</h3>
+                        <span class="ep-sub">5 Seasons &bull; Trainee to Senior</span>
+                    </div>
+                    <div class="ep-progress"><span style="width: 20%"></span></div>
+                </a>
+            </div>
+        </section>
+
+        <!-- Dynamic Profile-Orderable Sections Container -->
+        <div id="sections-container">
+
+            <!-- SECTION: THE FULL STORY / SCREENPLAY (Resume Sheet) -->
+            <section id="screenplay" class="content-section" data-section-id="screenplay">
+                <div class="section-eyebrow"><span></span> THE SCREENPLAY</div>
+                <h2 class="section-display-title">THE FULL STORY</h2>
+
+                <div class="screenplay-layout">
+                    <div class="resume-sheet">
+                        <div class="resume-sheet-header">
+                            <div>
+                                <span class="starring-label">STARRING</span>
+                                <h3 class="resume-name">SANJAI K</h3>
+                            </div>
+                            <div class="resume-contact-mini">
+                                <a href="mailto:sanjai99522s@gmail.com">sanjai99522s@gmail.com</a>
+                                <span>Trivandrum, India &bull; +91 9488900582</span>
+                                <div class="resume-mini-links">
+                                    <a href="https://www.linkedin.com/in/sanjai-k03102001/" target="_blank">LinkedIn &#8599;</a>
+                                    <a href="https://github.com/sanjai3102001" target="_blank">GitHub &#8599;</a>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="resume-columns">
+                            <div class="resume-col">
+                                <div class="resume-block">
+                                    <h4>EDUCATION</h4>
+                                    <div class="resume-entry">
+                                        <div class="entry-top">
+                                            <strong>Kalasalingam University</strong>
+                                            <span>Aug 2022 – May 2024</span>
+                                        </div>
+                                        <p>Master of Computer Applications (MCA)</p>
+                                    </div>
+                                    <div class="resume-entry">
+                                        <div class="entry-top">
+                                            <strong>Dr. N.G.P. Arts and Science College</strong>
+                                            <span>Aug 2019 – Mar 2022</span>
+                                        </div>
+                                        <p>B.Sc. Information Technology — CGPA 7.5</p>
+                                    </div>
+                                </div>
+
+                                <div class="resume-block">
+                                    <h4>WORK EXPERIENCE</h4>
+                                    <div class="resume-entry">
+                                        <div class="entry-top">
+                                            <strong>Tata Elxsi — Senior Engineer</strong>
+                                            <span>Jul 2026 – Present</span>
+                                        </div>
+                                        <ul>
+                                            <li>Leading cloud security &amp; scalable architecture initiatives across production workloads.</li>
+                                            <li>Migrated legacy secrets from S3 to AWS Secrets Manager for 1M+ daily traffic.</li>
+                                        </ul>
+                                    </div>
+                                    <div class="resume-entry">
+                                        <div class="entry-top">
+                                            <strong>Tata Elxsi — Engineer</strong>
+                                            <span>Jul 2024 – Jun 2026</span>
+                                        </div>
+                                        <ul>
+                                            <li>Architected high-throughput backend microservices in Golang.</li>
+                                            <li>Built a no-code/low-code platform serving 1M+ users on AWS.</li>
+                                        </ul>
+                                    </div>
+                                    <div class="resume-entry">
+                                        <div class="entry-top">
+                                            <strong>Tata Elxsi — Associate Engineer &amp; Trainee</strong>
+                                            <span>Dec 2021 – Jun 2024</span>
+                                        </div>
+                                        <ul>
+                                            <li>Built CI/CD pipelines with Concourse &amp; Helm, cutting deploy time by 30%.</li>
+                                            <li>Developed OTT backend &amp; integrated OPA, Kafka, Prometheus, and Grafana.</li>
+                                        </ul>
+                                    </div>
+                                </div>
+
+                                <div class="resume-block">
+                                    <h4>PROJECTS</h4>
+                                    <div class="resume-entry">
+                                        <div class="entry-top"><strong>AWS Secrets Manager Migration</strong><span>2026</span></div>
+                                        <p>AWS Secrets Manager, S3, IAM, Cloud Security</p>
+                                    </div>
+                                    <div class="resume-entry">
+                                        <div class="entry-top"><strong>No-Code / Low-Code Platform</strong><span>2025</span></div>
+                                        <p>Golang, AWS, Microservices, Distributed Systems</p>
+                                    </div>
+                                    <div class="resume-entry">
+                                        <div class="entry-top"><strong>CI/CD Automation &amp; OTT Backend</strong><span>2023</span></div>
+                                        <p>Concourse, Helm, Kubernetes, Kafka, Prometheus, Grafana</p>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="resume-col">
+                                <div class="resume-block">
+                                    <h4>SKILLS</h4>
+                                    <p class="skill-line"><strong>Languages:</strong> Golang, Python, Java, Shell Script</p>
+                                    <p class="skill-line"><strong>Cloud &amp; IaC:</strong> AWS (EC2, S3, Lambda, ECS, Route 53, API Gateway, Secrets Manager), Terraform, CloudFormation</p>
+                                    <p class="skill-line"><strong>Containers &amp; CI/CD:</strong> Docker, Kubernetes, Helm, Concourse, Jenkins, GitHub Actions, Ansible</p>
+                                    <p class="skill-line"><strong>Databases:</strong> PostgreSQL, MongoDB, MySQL</p>
+                                    <p class="skill-line"><strong>Observability &amp; Security:</strong> Kafka, Prometheus, Grafana, Open Policy Agent (OPA)</p>
+                                </div>
+
+                                <div class="resume-block">
+                                    <h4>KEY IMPACT</h4>
+                                    <div class="resume-entry">
+                                        <p><strong>1M+ Daily Traffic:</strong> Scaled microservices &amp; secrets management for production workloads.</p>
+                                    </div>
+                                    <div class="resume-entry">
+                                        <p><strong>30% Faster Releases:</strong> Automated multi-environment delivery using Concourse &amp; Helm.</p>
+                                    </div>
+                                    <div class="resume-entry">
+                                        <p><strong>4+ Years Progression:</strong> Promoted from Internship Trainee to Senior Engineer at Tata Elxsi.</p>
+                                    </div>
+                                </div>
+
+                                <div class="resume-block">
+                                    <h4>CERTIFICATIONS</h4>
+                                    <p class="skill-line">AWS Certified Solutions Architect – Associate</p>
+                                    <p class="skill-line">AWS Certified Developer – Associate</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <aside class="screenplay-sidebar">
+                        <h3>Every episode, on one page.</h3>
+                        <p>Education, 4+ years at Tata Elxsi, production projects, and AWS certifications — view it here or take a copy with you.</p>
+                        <a href="SANJAI K Resume.pdf" target="_blank" class="sidebar-btn-primary">
+                            <i class="fas fa-play"></i> View Resume
+                        </a>
+                        <a href="SANJAI K Resume.pdf" download class="sidebar-btn-secondary">
+                            <i class="fas fa-download"></i> Download Resume
+                        </a>
+                        <div class="sidebar-stats">
+                            <div>
+                                <strong>4+</strong>
+                                <span>YEARS EXP</span>
+                            </div>
+                            <div>
+                                <strong>4</strong>
+                                <span>ORIGINALS</span>
+                            </div>
+                            <div>
+                                <strong>2</strong>
+                                <span>AWS CERTS</span>
+                            </div>
+                        </div>
+                    </aside>
+                </div>
+            </section>
+
+            <!-- SECTION: MOMENTS & CERTIFICATIONS -->
+            <section id="moments" class="content-section" data-section-id="moments">
+                <div class="section-eyebrow"><span></span> HIGHLIGHTS</div>
+                <h2 class="section-display-title">DEFINING MOMENTS</h2>
+
+                <div class="moments-grid">
+                    <div class="moment-card">
+                        <span class="moment-tag">PROMOTION</span>
+                        <h3>SENIOR ENGINEER</h3>
+                        <span class="moment-org">TATA ELXSI &bull; JUL 2026</span>
+                        <p>Promoted through 4 engineering tiers from Trainee to Senior Engineer, leading cloud security and scalable architecture.</p>
+                    </div>
+                    <div class="moment-card">
+                        <span class="moment-tag">SCALE</span>
+                        <h3>1M+ DAILY USERS</h3>
+                        <span class="moment-org">NO-CODE PLATFORM</span>
+                        <p>Architected Golang microservices and AWS infrastructure powering a high-traffic no-code/low-code platform.</p>
+                    </div>
+                    <div class="moment-card">
+                        <span class="moment-tag">VELOCITY</span>
+                        <h3>30% FASTER CI/CD</h3>
+                        <span class="moment-org">CONCOURSE &amp; HELM</span>
+                        <p>Automated Kubernetes deployments and infrastructure provisioning, cutting release cycles by 30%.</p>
+                    </div>
+                    <div class="moment-card">
+                        <span class="moment-tag">SECURITY</span>
+                        <h3>ZERO-TRUST SECRETS</h3>
+                        <span class="moment-org">AWS SECRETS MANAGER</span>
+                        <p>Migrated legacy secrets from S3 to AWS Secrets Manager for a 1M+ daily traffic production system.</p>
+                    </div>
+                </div>
+
+                <div class="certified-header">
+                    <h3>Certified &bull; 2 AWS Credentials</h3>
+                    <span>AMAZON WEB SERVICES</span>
+                </div>
+                <div class="certs-row">
+                    <div class="cert-tile">
+                        <span class="cert-provider">AWS</span>
+                        <h4>AWS Certified Solutions Architect – Associate</h4>
+                        <p>Designing resilient, high-performing, secure, and cost-optimized architectures on AWS.</p>
+                    </div>
+                    <div class="cert-tile">
+                        <span class="cert-provider">AWS</span>
+                        <h4>AWS Certified Developer – Associate</h4>
+                        <p>Developing, deploying, and debugging cloud-native applications and serverless workflows on AWS.</p>
+                    </div>
+                </div>
+            </section>
+
+            <!-- SECTION: MY SKILL UNIVERSE -->
+            <section id="skills" class="content-section" data-section-id="skills">
+                <div class="section-eyebrow"><span></span> GENRES</div>
+                <div class="skills-header-flex">
+                    <h2 class="section-display-title">MY SKILL UNIVERSE</h2>
+                    <p class="skills-hint">Select a genre to explore the stack behind the scenes.</p>
+                </div>
+
+                <div class="skill-universe">
+                    <div class="skill-genres" id="skill-genres">
+                        <button class="genre-tab active" data-genre="languages">
+                            <strong>LANGUAGES</strong>
+                            <span>4 skills &bull; Golang is the primary language</span>
+                        </button>
+                        <button class="genre-tab" data-genre="cloud">
+                            <strong>CLOUD &amp; IAC</strong>
+                            <span>9 skills &bull; AWS Certified Architect</span>
+                        </button>
+                        <button class="genre-tab" data-genre="devops">
+                            <strong>DEVOPS &amp; CI/CD</strong>
+                            <span>7 skills &bull; Containers &amp; automation</span>
+                        </button>
+                        <button class="genre-tab" data-genre="data">
+                            <strong>DATABASES</strong>
+                            <span>3 skills &bull; Relational &amp; NoSQL</span>
+                        </button>
+                        <button class="genre-tab" data-genre="observability">
+                            <strong>OBSERVABILITY &amp; SECURITY</strong>
+                            <span>4 skills &bull; Streaming &amp; policy</span>
+                        </button>
+                    </div>
+
+                    <div class="skill-stage">
+                        <div class="skill-stage-label" id="skill-stage-label">Languages — Golang is the primary language</div>
+                        <div class="skill-cards-grid" id="skill-cards-grid">
+                            <!-- Populated by JS -->
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- SECTION: ORIGINALS (Projects) -->
+            <section id="originals" class="content-section" data-section-id="originals">
+                <div class="section-eyebrow"><span></span> ORIGINALS</div>
+                <h2 class="section-display-title">FEATURED PRODUCTIONS</h2>
+
+                <div class="originals-track">
+                    <article class="original-card orig-amber">
+                        <div class="orig-pattern"></div>
+                        <div class="orig-content">
+                            <span class="orig-genre">CLOUD SECURITY &bull; MIGRATION</span>
+                            <h3>AWS SECRETS MANAGER MIGRATION</h3>
+                            <p>Migrated a legacy application fetching secrets from S3 to AWS Secrets Manager, handling 1M+ traffic per day while hardening security and rotation.</p>
+                            <div class="orig-stack">
+                                <span>AWS Secrets Manager</span><span>S3</span><span>IAM</span><span>Security</span>
+                            </div>
+                            <div class="orig-actions">
+                                <a href="#screenplay" class="orig-btn-light"><i class="fas fa-play"></i> Case Study</a>
+                                <a href="https://github.com/sanjai3102001" target="_blank" class="orig-btn-ghost">GitHub &#8599;</a>
+                            </div>
+                        </div>
+                    </article>
+
+                    <article class="original-card orig-blue">
+                        <div class="orig-pattern"></div>
+                        <div class="orig-content">
+                            <span class="orig-genre">GOLANG &bull; MICROSERVICES</span>
+                            <h3>NO-CODE / LOW-CODE PLATFORM</h3>
+                            <p>High-traffic backend platform serving 1M+ users. Built with Golang and AWS microservices, engineered for horizontal scale and low latency.</p>
+                            <div class="orig-stack">
+                                <span>Golang</span><span>AWS</span><span>Microservices</span><span>PostgreSQL</span>
+                            </div>
+                            <div class="orig-actions">
+                                <a href="#screenplay" class="orig-btn-light"><i class="fas fa-play"></i> Case Study</a>
+                                <a href="https://github.com/sanjai3102001" target="_blank" class="orig-btn-ghost">GitHub &#8599;</a>
+                            </div>
+                        </div>
+                    </article>
+
+                    <article class="original-card orig-crimson">
+                        <div class="orig-pattern"></div>
+                        <div class="orig-content">
+                            <span class="orig-genre">DEVOPS &bull; KUBERNETES</span>
+                            <h3>CI/CD PIPELINE AUTOMATION</h3>
+                            <p>Automated infrastructure provisioning and release workflows with Concourse CI and Helm charts, reducing deployment times by 30%.</p>
+                            <div class="orig-stack">
+                                <span>Concourse</span><span>Helm</span><span>Kubernetes</span><span>Docker</span>
+                            </div>
+                            <div class="orig-actions">
+                                <a href="#screenplay" class="orig-btn-light"><i class="fas fa-play"></i> Case Study</a>
+                                <a href="https://github.com/sanjai3102001" target="_blank" class="orig-btn-ghost">GitHub &#8599;</a>
+                            </div>
+                        </div>
+                    </article>
+
+                    <article class="original-card orig-teal">
+                        <div class="orig-pattern"></div>
+                        <div class="orig-content">
+                            <span class="orig-genre">STREAMING &bull; OBSERVABILITY</span>
+                            <h3>OTT BACKEND SYSTEM</h3>
+                            <p>Developed low-latency data retrieval services for a high-volume OTT media application with Kafka, Prometheus, and Grafana.</p>
+                            <div class="orig-stack">
+                                <span>Kafka</span><span>Prometheus</span><span>Grafana</span><span>OPA</span>
+                            </div>
+                            <div class="orig-actions">
+                                <a href="#screenplay" class="orig-btn-light"><i class="fas fa-play"></i> Case Study</a>
+                                <a href="https://github.com/sanjai3102001" target="_blank" class="orig-btn-ghost">GitHub &#8599;</a>
+                            </div>
+                        </div>
+                    </article>
+
+                    <a href="https://github.com/sanjai3102001" target="_blank" class="original-more-card">
+                        <span class="more-arrow">&#8599;</span>
+                        <h4>MORE ON GITHUB</h4>
+                        <p>github.com/sanjai3102001</p>
+                    </a>
+                </div>
+            </section>
+
+            <!-- SECTION: 5 SEASONS / MY JOURNEY -->
+            <section id="journey" class="content-section" data-section-id="journey">
+                <div class="section-eyebrow"><span></span> 5 SEASONS</div>
+                <div class="journey-header-flex">
+                    <h2 class="section-display-title">MY JOURNEY</h2>
+                    <p class="skills-hint">Every stage of the career, told as a season — select one to see its episodes.</p>
+                </div>
+
+                <div class="seasons-tabs" id="seasons-tabs">
+                    <button class="season-tab" data-season="s1">
+                        <span>SEASON 01</span>
+                        <strong>The Beginning</strong>
+                    </button>
+                    <button class="season-tab" data-season="s2">
+                        <span>SEASON 02</span>
+                        <strong>Enter: DevOps</strong>
+                    </button>
+                    <button class="season-tab" data-season="s3">
+                        <span>SEASON 03</span>
+                        <strong>Scaling Systems</strong>
+                    </button>
+                    <button class="season-tab" data-season="s4">
+                        <span>SEASON 04</span>
+                        <strong>Building for 1M+</strong>
+                    </button>
+                    <button class="season-tab active" data-season="s5">
+                        <span>SEASON 05</span>
+                        <strong>Senior Engineer</strong>
+                    </button>
+                </div>
+
+                <div class="season-stage" id="season-stage">
+                    <!-- Populated by JS -->
+                </div>
+            </section>
+
+        </div>
+
+        <!-- ==========================================
+             4. TO BE CONTINUED... (CONTACT / FOOTER)
+             ========================================== -->
+        <section id="contact" class="finale-section">
+            <div class="finale-content">
+                <span class="finale-eyebrow">THE NEXT EPISODE</span>
+                <h2 class="finale-title">TO BE CONTINUED...</h2>
+                <p class="finale-name">SANJAI K</p>
+                <p class="finale-role">CLOUD &amp; DEVOPS ENGINEER</p>
+
+                <div class="finale-actions">
+                    <a href="mailto:sanjai99522s@gmail.com" class="finale-btn-red">
+                        <i class="fas fa-play"></i> LET'S BUILD
+                    </a>
+                    <a href="https://www.linkedin.com/in/sanjai-k03102001/" target="_blank" class="finale-btn-ghost">
+                        LINKEDIN &#8599;
+                    </a>
+                    <a href="https://github.com/sanjai3102001" target="_blank" class="finale-btn-ghost">
+                        GITHUB &#8599;
+                    </a>
+                    <a href="tel:+919488900582" class="finale-btn-ghost">
+                        +91 9488900582 &#8599;
+                    </a>
+                </div>
+
+                <div class="finale-replay">
+                    <button id="watch-again-btn"><i class="fas fa-undo"></i> WATCH AGAIN</button>
+                    <button id="replay-opening-btn"><i class="fas fa-play"></i> REPLAY OPENING</button>
+                </div>
+            </div>
+
+            <footer class="finale-footer">
+                <div class="footer-brand"><span class="brand-n">S</span> SERIES</div>
+                <p>&copy; 2026 Sanjai K. A personal, streaming-inspired portfolio — not affiliated with any streaming service.</p>
+            </footer>
+        </section>
+
+    </div>
+
+    <!-- ==========================================
+         VIDEO REEL MODAL
+         ========================================== -->
+    <div id="video-modal" class="video-modal hidden">
+        <div class="video-modal-backdrop" id="close-video-backdrop"></div>
+        <div class="video-modal-box">
+            <button id="close-video-btn" class="close-video-btn" aria-label="Close Video"><i class="fas fa-times"></i></button>
+            <video id="reel-video" controls playsinline>
+                <source src="GenerateVideo.mp4" type="video/mp4">
+            </video>
+        </div>
+    </div>
+
+    <!-- ==========================================
+         AI CHATBOT WIDGET (AWS Lambda + Gemini)
+         ========================================== -->
     <div class="chat-widget">
         <div class="chat-window" id="chat-window">
             <div class="chat-header">
-                <span>Sanjai's Assistant</span>
+                <span><i class="fas fa-robot"></i> Sanjai's AI Assistant</span>
                 <i class="fas fa-times" id="close-chat" style="cursor: pointer;"></i>
             </div>
             <div class="chat-messages" id="chat-messages">
-                <div class="message bot">Hi! I'm Sanjai's virtual assistant. Ask me about his AWS certifications, projects, or experience!</div>
+                <div class="message bot">Hi! I'm Sanjai's virtual assistant. Ask me about his AWS certifications, projects, or experience at Tata Elxsi!</div>
             </div>
             <div class="chat-input-area">
                 <input type="text" id="chat-input" placeholder="Ask a question...">
                 <button id="send-btn"><i class="fas fa-paper-plane"></i></button>
             </div>
         </div>
-        <button class="chat-toggle" id="chat-toggle">
+        <button class="chat-toggle" id="chat-toggle" aria-label="Open AI Chat">
             <i class="fas fa-comment-dots"></i>
         </button>
     </div>
 
-    <header>
-        <div class="logo">SK.</div>
-        <div class="header-controls">
-            <button id="theme-toggle" class="theme-btn" aria-label="Toggle Dark Mode">
-                <i class="fas fa-sun"></i>
-            </button>
-            <button id="hamburger" class="hamburger" aria-label="Toggle Menu">
-                <i class="fas fa-bars"></i>
-            </button>
-            <nav>
-                <ul>
-                    <li><a href="#about">About</a></li>
-                    <li><a href="#experience">Experience</a></li>
-                    <li><a href="#projects">Projects</a></li>
-                    <li><a href="#education">Education</a></li>
-                    <li><a href="#contact">Contact</a></li>
-                </ul>
-            </nav>
-        </div>
-    </header>
-
-    <section id="hero">
-        <video playsinline poster="Hero Image.png" id="hero-video" class="video-background" style="filter: brightness(0.9);">
-            <source src="GenerateVideo.mp4" type="video/mp4">
-        </video>
-        <div class="hero-content">
-            <p class="intro-text">Hello, I'm Sanjai K.</p>
-            <h1>
-                <span class="reveal-text">Cloud & DevOps</span>
-                <span class="reveal-text">Engineer</span>
-            </h1>
-            <p class="sub-hero">Specializing in Golang, Python, and AWS to build scalable, cloud-native solutions.</p>
-            <div class="hero-btns">
-                <a href="#projects" class="btn primary">View Projects</a>
-                <a href="Resume.pdf" class="btn secondary" download>Resume</a>
-            </div>
-        </div>
-        <div class="play-reel-container">
-            <button id="play-reel-btn" aria-label="Play Reel"><i class="fas fa-play"></i></button>
-            <span id="play-reel-text">Play Reel</span>
-        </div>
-    </section>
-
-    <div class="marquee-container">
-        <div class="marquee-content">
-            GOLANG • PYTHON • JAVA • AWS • TERRAFORM • CLOUDFORMATION • DOCKER • KUBERNETES • HELM • CONCOURSE • JENKINS • GITHUB ACTIONS • ANSIBLE • OPA • KAFKA • PROMETHEUS • GRAFANA • POSTGRESQL • MONGODB • MYSQL •
-            GOLANG • PYTHON • JAVA • AWS • TERRAFORM • CLOUDFORMATION • DOCKER • KUBERNETES • HELM • CONCOURSE • JENKINS • GITHUB ACTIONS • ANSIBLE • OPA • KAFKA • PROMETHEUS • GRAFANA • POSTGRESQL • MONGODB • MYSQL •
-        </div>
-    </div>
-
-    <section id="about" class="section-padding">
-        <div class="container">
-            <div class="section-header">
-                <h2>About</h2>
-            </div>
-            <div class="about-grid">
-                <div class="about-text">
-                    <p>
-                        I am an <strong>AWS Certified Solutions Architect & Developer Associate</strong> with 4+ years of experience in building and deploying scalable, cloud-native solutions. 
-                    </p>
-                    <p>
-                        Expert in Golang, Python, and AWS, I combine backend development with DevOps practices to build secure, reliable platforms. I have a proven track record of optimizing microservices for 1M+ users and reducing deployment times by 30% through advanced CI/CD automation.
-                    </p>
-                </div>
-                <div class="about-image">
-                    <!-- This video is set to show the first frame of your animation as a static image. -->
-                    <video preload="auto" style="width: 100%; border-radius: 10px; box-shadow: 0 10px 30px rgba(0,0,0,0.1);">
-                        <source src="GenerateVideo.mp4#t=0.1" type="video/mp4">
-                    </video>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <section id="experience" class="section-padding">
-        <div class="container">
-            <div class="section-header">
-                <h2>Experience</h2>
-            </div>
-            <div class="timeline">
-                <div class="timeline-item">
-                    <div class="timeline-date">Jul 2026 – Present</div>
-                    <div class="timeline-content">
-                        <h3>Senior Engineer</h3>
-                        <h4>TATA ELXSI</h4>
-                        <p>Promoted to Senior Engineer. Leading initiatives in cloud security and scalable architecture. Successfully migrated critical legacy application secrets from S3 to AWS Secrets Manager, enhancing security posture and operational efficiency for a system handling 1M+ daily traffic.</p>
-                    </div>
-                </div>
-                <div class="timeline-item">
-                    <div class="timeline-date">Jul 2024 – Jun 2026</div>
-                    <div class="timeline-content">
-                        <h3>Engineer</h3>
-                        <h4>TATA ELXSI</h4>
-                        <p>Architected backend services in Golang. Built a high-traffic no-code/low-code platform serving 1M+ users. Optimized AWS infrastructure.</p>
-                    </div>
-                </div>
-                <div class="timeline-item">
-                    <div class="timeline-date">Jul 2022 – Jun 2024</div>
-                    <div class="timeline-content">
-                        <h3>Associate Engineer</h3>
-                        <h4>TATA ELXSI</h4>
-                        <p>Designed CI/CD pipelines using Concourse and Helm, reducing deployment time by 30%. Developed backend for a high-volume OTT application.</p>
-                    </div>
-                </div>
-                <div class="timeline-item">
-                    <div class="timeline-date">Dec 2021 – Jun 2022</div>
-                    <div class="timeline-content">
-                        <h3>Internship Trainee</h3>
-                        <h4>TATA ELXSI</h4>
-                        <p>Implemented OPA for access control. Integrated observability stack with Kafka, Grafana, and Prometheus.</p>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <section id="projects" class="section-padding">
-        <div class="container">
-            <div class="section-header">
-                <h2>Selected Work</h2>
-            </div>
-            <div class="projects-grid">
-                <div class="project-card">
-                    <div class="project-info">
-                        <h3>AWS Secrets Manager Migration</h3>
-                        <p>Migrated a legacy application fetching secrets from S3 to AWS Secrets Manager, handling 1M+ traffic per day, enhancing security and operational efficiency.</p>
-                        <div class="tags">
-                            <span>AWS Secrets Manager</span><span>S3</span><span>Security</span><span>Cloud Migration</span><span>Scalability</span>
-                        </div>
-                    </div>
-                </div>
-            <div class="projects-grid">
-                <div class="project-card">
-                    <div class="project-info">
-                        <h3>No-Code Platform</h3>
-                        <p>High-traffic platform serving 1M+ users. Built with Golang & AWS.</p>
-                        <div class="tags">
-                            <span>Golang</span><span>AWS</span><span>Microservices</span>
-                        </div>
-                    </div>
-                </div>
-                <div class="project-card">
-                    <div class="project-info">
-                        <h3>CI/CD Automation</h3>
-                        <p>Automated infrastructure provisioning reducing deployment times by 30%.</p>
-                        <div class="tags">
-                            <span>Concourse</span><span>Helm</span><span>DevOps</span>
-                        </div>
-                    </div>
-                </div>
-                <div class="project-card">
-                    <div class="project-info">
-                        <h3>OTT Backend</h3>
-                        <p>Low-latency data retrieval for high-volume media application.</p>
-                        <div class="tags">
-                            <span>Backend</span><span>Performance</span><span>Scale</span>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <section id="education" class="section-padding">
-        <div class="container">
-            <div class="section-header">
-                <h2>Education</h2>
-            </div>
-            <div class="timeline">
-                <div class="timeline-item">
-                    <div class="timeline-date">Aug 2022 – May 2024</div>
-                    <div class="timeline-content">
-                        <h3>Master of Computer Applications (MCA)</h3>
-                        <h4>Kalasalingam University</h4>
-                    </div>
-                </div>
-                <div class="timeline-item">
-                    <div class="timeline-date">Aug 2019 – Mar 2022</div>
-                    <div class="timeline-content">
-                        <h3>B.Sc. Information Technology</h3>
-                        <h4>Dr. N.G.P. Arts and Science College</h4>
-                        <p>CGPA: 7.5</p>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <section id="certificates" class="section-padding">
-        <div class="container">
-            <div class="section-header">
-                <h2>Certifications</h2>
-            </div>
-            <div class="certifications">
-                <ul class="cert-list" style="list-style: none; padding-left: 0;">
-                    <li><i class="fas fa-certificate"></i> AWS Certified Solutions Architect – Associate</li>
-                    <li><i class="fas fa-certificate"></i> AWS Certified Developer – Associate</li>
-                </ul>
-                <div style="margin-top: 20px; text-align: center;">
-                    <a href="Certificates.pdf" class="btn secondary" download>View Certificates</a>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <section id="contact" class="section-padding">
-        <div class="container">
-            <div class="contact-wrapper">
-                <h2>Let's work together.</h2>
-                <div class="contact-links">
-                    <a href="mailto:sanjai99522s@gmail.com" class="contact-link">sanjai99522s@gmail.com</a>
-                    <a href="https://www.linkedin.com/in/sanjai-k03102001/" target="_blank" class="contact-link">LinkedIn</a>
-                    <a href="https://github.com/sanjai3102001" target="_blank" class="contact-link">GitHub</a>
-                </div>
-                <p class="location">Based in Trivandrum, India</p>
-            </div>
-        </div>
-    </section>
-
-    <footer>
-        <p>&copy; 2026 Sanjai K.</p>
-    </footer>
-
     <script>
-        // Theme Toggle
-        const themeBtn = document.getElementById('theme-toggle');
-        const body = document.body;
-        const icon = themeBtn.querySelector('i');
+        // ==========================================
+        // INTRO SPLASH & PROFILE GATE
+        // ==========================================
+        const introSplash = document.getElementById('intro-splash');
+        const skipIntroBtn = document.getElementById('skip-intro-btn');
+        const profileGate = document.getElementById('profile-gate');
+        const mainApp = document.getElementById('main-app');
+        let splashTimer;
 
-        // Check local storage or time (Night: 6 PM - 6 AM)
-        const savedTheme = localStorage.getItem('theme');
-        const currentHour = new Date().getHours();
-        const isNight = currentHour >= 18 || currentHour < 6;
-
-        if(savedTheme === 'dark' || (!savedTheme && isNight)) {
-            body.classList.add('dark-mode');
-            icon.classList.remove('fa-sun');
-            icon.classList.add('fa-moon');
+        function showProfileGate() {
+            clearTimeout(splashTimer);
+            introSplash.classList.add('fade-out');
+            setTimeout(() => {
+                introSplash.classList.add('hidden');
+                profileGate.classList.remove('hidden');
+            }, 400);
         }
 
-        themeBtn.addEventListener('click', () => {
-            body.classList.toggle('dark-mode');
-            if(body.classList.contains('dark-mode')) {
-                localStorage.setItem('theme', 'dark');
-                icon.classList.remove('fa-sun');
-                icon.classList.add('fa-moon');
-            } else {
-                localStorage.setItem('theme', 'light');
-                icon.classList.remove('fa-moon');
-                icon.classList.add('fa-sun');
-            }
-        });
+        function startOpeningSequence() {
+            mainApp.classList.add('hidden');
+            profileGate.classList.add('hidden');
+            introSplash.classList.remove('hidden', 'fade-out');
+            clearTimeout(splashTimer);
+            splashTimer = setTimeout(showProfileGate, 2600);
+        }
 
-        // Mobile Menu Toggle
-        const hamburger = document.getElementById('hamburger');
-        const navMenu = document.querySelector('nav');
-        const navLinks = document.querySelectorAll('nav a');
+        // Start splash on load (unless user already picked profile in this session)
+        if (!sessionStorage.getItem('selectedProfile')) {
+            splashTimer = setTimeout(showProfileGate, 2600);
+        } else {
+            introSplash.classList.add('hidden');
+            mainApp.classList.remove('hidden');
+            applyProfileOrder(sessionStorage.getItem('selectedProfile'), false);
+        }
 
-        hamburger.addEventListener('click', () => {
-            navMenu.classList.toggle('active');
-            const icon = hamburger.querySelector('i');
-            if (navMenu.classList.contains('active')) {
-                icon.classList.remove('fa-bars');
-                icon.classList.add('fa-times');
-            } else {
-                icon.classList.remove('fa-times');
-                icon.classList.add('fa-bars');
-            }
-        });
+        skipIntroBtn.addEventListener('click', showProfileGate);
 
-        // Close menu when a link is clicked
-        navLinks.forEach(link => {
-            link.addEventListener('click', () => {
-                navMenu.classList.remove('active');
-                hamburger.querySelector('i').classList.remove('fa-times');
-                hamburger.querySelector('i').classList.add('fa-bars');
+        document.querySelectorAll('.profile-card').forEach(card => {
+            card.addEventListener('click', () => {
+                const profile = card.dataset.profile;
+                const label = card.dataset.label;
+                const note = card.dataset.note;
+                sessionStorage.setItem('selectedProfile', profile);
+                profileGate.classList.add('hidden');
+                mainApp.classList.remove('hidden');
+                applyProfileOrder(profile, true, label, note);
+                window.scrollTo({ top: 0, behavior: 'smooth' });
             });
         });
 
-        // Chat Widget Logic
+        document.getElementById('switch-profile-btn').addEventListener('click', () => {
+            mainApp.classList.add('hidden');
+            profileGate.classList.remove('hidden');
+        });
+
+        document.getElementById('replay-opening-btn').addEventListener('click', () => {
+            sessionStorage.removeItem('selectedProfile');
+            window.scrollTo({ top: 0 });
+            startOpeningSequence();
+        });
+
+        document.getElementById('watch-again-btn').addEventListener('click', () => {
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        });
+
+        function applyProfileOrder(profile, showToast, label, note) {
+            const container = document.getElementById('sections-container');
+            const orderMap = {
+                main: ['screenplay', 'moments', 'skills', 'originals', 'journey'],
+                recruiter: ['screenplay', 'moments', 'skills', 'journey', 'originals'],
+                developer: ['originals', 'skills', 'journey', 'moments', 'screenplay'],
+                creative: ['journey', 'originals', 'moments', 'skills', 'screenplay']
+            };
+            const order = orderMap[profile] || orderMap.main;
+            order.forEach(id => {
+                const el = document.querySelector(`[data-section-id="${id}"]`);
+                if (el) container.appendChild(el);
+            });
+
+            const badgeMap = { main: 'S', recruiter: 'R', developer: '</>', creative: '✦' };
+            document.getElementById('active-profile-badge').textContent = badgeMap[profile] || 'S';
+
+            if (showToast && label) {
+                const toast = document.getElementById('watching-toast');
+                toast.innerHTML = note;
+                toast.classList.add('visible');
+                setTimeout(() => toast.classList.remove('visible'), 5000);
+            }
+        }
+
+        // ==========================================
+        // NAVBAR SCROLL & MOBILE MENU
+        // ==========================================
+        const navbar = document.getElementById('navbar');
+        window.addEventListener('scroll', () => {
+            if (window.scrollY > 60) {
+                navbar.classList.add('scrolled');
+            } else {
+                navbar.classList.remove('scrolled');
+            }
+        });
+
+        const hamburger = document.getElementById('hamburger');
+        const navMenu = document.getElementById('nav-menu');
+        hamburger.addEventListener('click', () => {
+            navMenu.classList.toggle('open');
+        });
+        document.querySelectorAll('.nav-links a').forEach(link => {
+            link.addEventListener('click', () => navMenu.classList.remove('open'));
+        });
+
+        // ==========================================
+        // VIDEO REEL MODAL
+        // ==========================================
+        const playReelBtn = document.getElementById('play-reel-btn');
+        const videoModal = document.getElementById('video-modal');
+        const reelVideo = document.getElementById('reel-video');
+        const closeVideoBtn = document.getElementById('close-video-btn');
+        const closeVideoBackdrop = document.getElementById('close-video-backdrop');
+
+        playReelBtn.addEventListener('click', () => {
+            videoModal.classList.remove('hidden');
+            reelVideo.currentTime = 0;
+            reelVideo.play();
+        });
+
+        function closeVideoModal() {
+            reelVideo.pause();
+            videoModal.classList.add('hidden');
+        }
+
+        closeVideoBtn.addEventListener('click', closeVideoModal);
+        closeVideoBackdrop.addEventListener('click', closeVideoModal);
+
+        // ==========================================
+        // MY SKILL UNIVERSE INTERACTIVE DATA
+        // ==========================================
+        const skillData = {
+            languages: {
+                label: 'Languages — Golang is the primary language',
+                items: [
+                    { code: 'GO', name: 'Golang', level: 'Primary', desc: 'High-concurrency backend microservices serving 1M+ users.' },
+                    { code: 'PY', name: 'Python', level: 'Proficient', desc: 'AWS Lambda serverless functions, automation & AI integrations.' },
+                    { code: 'JV', name: 'Java', level: 'Proficient', desc: 'Enterprise backend & object-oriented application development.' },
+                    { code: 'SH', name: 'Shell Script', level: 'Proficient', desc: 'Linux server automation, CI/CD hooks & deployment scripts.' }
+                ]
+            },
+            cloud: {
+                label: 'Cloud & IaC — AWS Certified Solutions Architect & Developer',
+                items: [
+                    { code: 'AWS', name: 'EC2 & ECS', level: 'Production', desc: 'Compute provisioning, auto-scaling & containerized workloads.' },
+                    { code: 'S3', name: 'S3 & CloudFront', level: 'Production', desc: 'Artifact storage, static assets & deployment pipelines.' },
+                    { code: 'λ', name: 'AWS Lambda', level: 'Production', desc: 'Serverless APIs, event-driven processing & GenAI chatbots.' },
+                    { code: 'SM', name: 'Secrets Manager', level: 'Production', desc: 'Zero-trust secret rotation & S3-to-Secrets migration.' },
+                    { code: 'TF', name: 'Terraform', level: 'IaC', desc: 'Declarative multi-environment infrastructure as code.' },
+                    { code: 'CF', name: 'CloudFormation', level: 'IaC', desc: 'Automated AWS stack provisioning & drift management.' },
+                    { code: 'R53', name: 'Route 53 & API GW', level: 'Production', desc: 'DNS routing, SSL termination & HTTP API gateways.' }
+                ]
+            },
+            devops: {
+                label: 'DevOps & CI/CD — 30% faster deployment velocity',
+                items: [
+                    { code: 'K8s', name: 'Kubernetes', level: 'Production', desc: 'Container orchestration, rolling updates & cluster ops.' },
+                    { code: 'HLM', name: 'Helm', level: 'Production', desc: 'Templated Kubernetes releases & environment parity.' },
+                    { code: 'DCK', name: 'Docker', level: 'Production', desc: 'Multi-stage builds & lightweight production containers.' },
+                    { code: 'CNC', name: 'Concourse CI', level: 'Production', desc: 'Pipeline-as-code reducing deployment times by 30%.' },
+                    { code: 'GHA', name: 'GitHub Actions', level: 'Production', desc: 'Automated S3 + SSM continuous deployment workflows.' },
+                    { code: 'JNK', name: 'Jenkins', level: 'Proficient', desc: 'Build automation & legacy pipeline orchestration.' },
+                    { code: 'ANS', name: 'Ansible', level: 'Proficient', desc: 'Configuration management & fleet provisioning.' }
+                ]
+            },
+            data: {
+                label: 'Databases — Relational & distributed data stores',
+                items: [
+                    { code: 'PG', name: 'PostgreSQL', level: 'Production', desc: 'Primary relational store for high-throughput services.' },
+                    { code: 'MDB', name: 'MongoDB', level: 'Production', desc: 'Flexible document storage for dynamic platform schemas.' },
+                    { code: 'SQL', name: 'MySQL', level: 'Proficient', desc: 'Structured transactional data & query optimization.' }
+                ]
+            },
+            observability: {
+                label: 'Observability & Security — Visibility & policy-as-code',
+                items: [
+                    { code: 'KFK', name: 'Apache Kafka', level: 'Production', desc: 'Event streaming & decoupled microservice messaging.' },
+                    { code: 'PRM', name: 'Prometheus', level: 'Production', desc: 'Time-series metrics scraping & alerting rules.' },
+                    { code: 'GRF', name: 'Grafana', level: 'Production', desc: 'Real-time SLO dashboards & latency monitoring.' },
+                    { code: 'OPA', name: 'Open Policy Agent', level: 'Production', desc: 'Fine-grained policy-as-code access control.' }
+                ]
+            }
+        };
+
+        const skillGrid = document.getElementById('skill-cards-grid');
+        const skillLabel = document.getElementById('skill-stage-label');
+
+        function renderSkills(genre) {
+            const data = skillData[genre];
+            skillLabel.textContent = data.label;
+            skillGrid.innerHTML = data.items.map(item => `
+                <div class="skill-tile">
+                    <div class="skill-tile-top">
+                        <span class="skill-badge">${item.code}</span>
+                        <span class="skill-level">${item.level}</span>
+                    </div>
+                    <h4>${item.name}</h4>
+                    <p>${item.desc}</p>
+                </div>
+            `).join('');
+        }
+
+        document.querySelectorAll('.genre-tab').forEach(tab => {
+            tab.addEventListener('click', () => {
+                document.querySelectorAll('.genre-tab').forEach(t => t.classList.remove('active'));
+                tab.classList.add('active');
+                renderSkills(tab.dataset.genre);
+            });
+        });
+        renderSkills('languages');
+
+        // ==========================================
+        // MY JOURNEY (5 SEASONS) INTERACTIVE DATA
+        // ==========================================
+        const seasonsData = {
+            s1: {
+                header: 'S01 THE BEGINNING',
+                meta: '2019–2022 &bull; 2 Episodes',
+                desc: 'Laying the computer science foundation in Information Technology before stepping into enterprise engineering.',
+                episodes: [
+                    { code: 'E01', title: 'B.SC. INFORMATION TECHNOLOGY', year: '2019 – 2022', text: 'Graduated from Dr. N.G.P. Arts and Science College with 7.5 CGPA, mastering algorithms, databases, and systems.', accent: 'crimson' },
+                    { code: 'E02', title: 'FIRST CLOUD EXPERIMENTS', year: '2021', text: 'Started building backend services in Java & Python and exploring Linux & cloud fundamentals.', accent: 'amber' }
+                ]
+            },
+            s2: {
+                header: 'S02 ENTER: DEVOPS & OBSERVABILITY',
+                meta: 'Dec 2021 – Jun 2022 &bull; 2 Episodes',
+                desc: 'Joining Tata Elxsi as an Internship Trainee — diving straight into policy-as-code and production observability.',
+                episodes: [
+                    { code: 'E01', title: 'OPA ACCESS CONTROL', year: '2022', text: 'Implemented Open Policy Agent (OPA) for fine-grained authorization across microservice endpoints.', accent: 'crimson' },
+                    { code: 'E02', title: 'KAFKA, GRAFANA & PROMETHEUS', year: '2022', text: 'Integrated end-to-end observability stack with event streaming and real-time dashboards.', accent: 'teal' }
+                ]
+            },
+            s3: {
+                header: 'S03 SCALING SYSTEMS & MCA',
+                meta: 'Jul 2022 – Jun 2024 &bull; 3 Episodes',
+                desc: 'Associate Engineer at Tata Elxsi while completing an MCA — automating CI/CD and building OTT backends.',
+                episodes: [
+                    { code: 'E01', title: 'THE CI/CD ARCHITECT', year: '2023', text: 'Designed Concourse CI & Helm pipelines, cutting deployment times by 30% across environments.', accent: 'crimson' },
+                    { code: 'E02', title: 'OTT BACKEND ENGINE', year: '2023', text: 'Developed low-latency data retrieval services for a high-volume OTT media application.', accent: 'amber' },
+                    { code: 'E03', title: 'MASTER OF COMPUTER APPLICATIONS', year: '2022 – 2024', text: 'Completed MCA from Kalasalingam University alongside full-time production engineering.', accent: 'teal' }
+                ]
+            },
+            s4: {
+                header: 'S04 BUILDING FOR 1M+ USERS',
+                meta: 'Jul 2024 – Jun 2026 &bull; 2 Episodes',
+                desc: 'Stepping up to Engineer — architecting Golang microservices and AWS infrastructure at massive scale.',
+                episodes: [
+                    { code: 'E01', title: 'NO-CODE / LOW-CODE PLATFORM', year: '2025', text: 'Architected Golang backend services powering a high-traffic platform serving 1M+ users.', accent: 'crimson' },
+                    { code: 'E02', title: 'AWS DOUBLE CERTIFIED', year: '2025', text: 'Earned AWS Certified Solutions Architect – Associate & AWS Certified Developer – Associate.', accent: 'amber' }
+                ]
+            },
+            s5: {
+                header: 'S05 SENIOR ENGINEER',
+                meta: 'Jul 2026 – Present &bull; Now Streaming',
+                desc: 'Promoted to Senior Engineer at Tata Elxsi — leading cloud security migrations and resilient architectures.',
+                episodes: [
+                    { code: 'E01', title: 'AWS SECRETS MANAGER MIGRATION', year: '2026', text: 'Migrated legacy secrets from S3 to AWS Secrets Manager for a production system handling 1M+ daily traffic.', accent: 'crimson' },
+                    { code: 'E02', title: 'CLOUD-NATIVE LEADERSHIP', year: '2026', text: 'Driving zero-trust security, Terraform/CloudFormation IaC, and scalable Golang & Kubernetes architectures.', accent: 'amber' }
+                ]
+            }
+        };
+
+        const seasonStage = document.getElementById('season-stage');
+        function renderSeason(key) {
+            const s = seasonsData[key];
+            seasonStage.innerHTML = `
+                <div class="season-banner">
+                    <div class="season-title-row">
+                        <h3>${s.header}</h3>
+                        <span>${s.meta}</span>
+                    </div>
+                    <p>${s.desc}</p>
+                </div>
+                <div class="season-episodes-grid">
+                    ${s.episodes.map(ep => `
+                        <div class="season-ep-card accent-${ep.accent}">
+                            <div class="ep-bg-code">${ep.code}</div>
+                            <span class="season-ep-label">${key.toUpperCase()} &bull; EPISODE ${ep.code.slice(1)}</span>
+                            <h4>${ep.title}</h4>
+                            <span class="season-ep-year">${ep.year}</span>
+                            <p>${ep.text}</p>
+                        </div>
+                    `).join('')}
+                </div>
+            `;
+        }
+
+        document.querySelectorAll('.season-tab').forEach(tab => {
+            tab.addEventListener('click', () => {
+                document.querySelectorAll('.season-tab').forEach(t => t.classList.remove('active'));
+                tab.classList.add('active');
+                renderSeason(tab.dataset.season);
+            });
+        });
+        renderSeason('s5');
+
+        // ==========================================
+        // AI CHATBOT WIDGET
+        // ==========================================
         const chatToggle = document.getElementById('chat-toggle');
         const chatWindow = document.getElementById('chat-window');
         const closeChat = document.getElementById('close-chat');
@@ -428,7 +954,6 @@
         function toggleChat() {
             chatWindow.classList.toggle('active');
         }
-
         chatToggle.addEventListener('click', toggleChat);
         closeChat.addEventListener('click', toggleChat);
 
@@ -436,12 +961,9 @@
             const text = chatInput.value.trim();
             if (!text) return;
 
-            // Add User Message
             addMessage(text, 'user');
             chatInput.value = '';
-
-            // Show loading state
-            const loadingId = addMessage('Thinking...', 'bot');
+            const loadingId = addMessage('<i class="fas fa-spinner fa-spin"></i> Thinking...', 'bot');
 
             try {
                 const response = await fetch('https://cxxrj2c9cg.execute-api.ap-south-2.amazonaws.com', {
@@ -450,10 +972,8 @@
                     body: JSON.stringify({ message: text })
                 });
                 const data = await response.json();
-                
-                // Remove loading and add response
                 document.getElementById(loadingId).remove();
-                addMessage(data.reply, 'bot');
+                addMessage(data.reply || 'Sorry, I received an empty response.', 'bot');
             } catch (err) {
                 document.getElementById(loadingId).remove();
                 addMessage("Sorry, I couldn't reach the server.", 'bot');
@@ -464,7 +984,7 @@
             const div = document.createElement('div');
             div.classList.add('message', sender);
             div.innerHTML = text;
-            div.id = 'msg-' + Date.now();
+            div.id = 'msg-' + Date.now() + '-' + Math.random().toString(36).slice(2, 6);
             chatMessages.appendChild(div);
             chatMessages.scrollTop = chatMessages.scrollHeight;
             return div.id;
@@ -474,81 +994,6 @@
         chatInput.addEventListener('keypress', (e) => {
             if (e.key === 'Enter') sendMessage();
         });
-
-        // Hero Video "Play Reel" Logic
-        const playReelBtn = document.getElementById('play-reel-btn');
-        const heroVideo = document.getElementById('hero-video');
-        const playReelIcon = playReelBtn.querySelector('i');
-        const playReelText = document.getElementById('play-reel-text');
-
-        playReelBtn.addEventListener('click', () => {
-            if (heroVideo.paused) {
-                heroVideo.muted = false;
-                heroVideo.play();
-                playReelIcon.classList.remove('fa-play');
-                playReelIcon.classList.add('fa-pause');
-                playReelText.textContent = 'Pause';
-            } else {
-                heroVideo.pause();
-                playReelIcon.classList.remove('fa-pause');
-                playReelIcon.classList.add('fa-play');
-                playReelText.textContent = 'Play Reel';
-            }
-        });
-
-        heroVideo.addEventListener('ended', () => {
-            playReelIcon.classList.remove('fa-pause');
-            playReelIcon.classList.add('fa-play');
-            playReelText.textContent = 'Play Reel';
-            heroVideo.currentTime = 0;
-        });
-
-        // --- Smooth Scrolling & Section Reveal ---
-
-        // 1. Smooth scrolling for navigation links
-        // This works with the `scroll-behavior: smooth` in CSS for most browsers.
-        // The JavaScript fallback ensures it works everywhere and prevents the URL hash from changing.
-        document.querySelectorAll('header a[href^="#"], .hero-btns a[href^="#"]').forEach(anchor => {
-            anchor.addEventListener('click', function (e) {
-                e.preventDefault();
-                const targetId = this.getAttribute('href');
-                const targetElement = document.querySelector(targetId);
-                if (targetElement) {
-                    targetElement.scrollIntoView({
-                        behavior: 'smooth',
-                        block: 'start'
-                    });
-                }
-            });
-        });
-
-        // 2. Cinematic reveal effect for sections on scroll
-        const sections = document.querySelectorAll('section');
-
-        const revealSection = (entries, observer) => {
-            entries.forEach(entry => {
-                if (entry.isIntersecting) {
-                    entry.target.classList.add('section-visible');
-                    entry.target.classList.remove('section-hidden');
-                }
-            });
-        };
-
-        const sectionObserver = new IntersectionObserver(revealSection, {
-            root: null,
-            threshold: 0.15, // Trigger when 15% of the section is visible
-        });
-
-        // Initially hide all sections except the first one and observe them
-        sections.forEach((section, index) => {
-            if (index !== 0) { // Keep hero section visible
-                section.classList.add('section-hidden');
-            } else {
-                section.classList.add('section-visible');
-            }
-            sectionObserver.observe(section);
-        });
-
     </script>
 </body>
 </html>
